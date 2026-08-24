@@ -10,6 +10,7 @@ import { Loader2, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import React, { useContext, useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
+import { useSession } from 'next-auth/react';
 
 interface InnerCartProps {
     cartData: GetUserCartResponse;
@@ -19,6 +20,8 @@ export default function InnerCart({ cartData }: InnerCartProps) {
     const [innerCartData, setInnerCartData] = useState<GetUserCartResponse>(cartData);
     const [isClearingcart, setisClearingcart] = useState(false);
     const { setcartCount } = useContext(cartContext);
+    const { data: session } = useSession();
+    const accessToken = session?.accessToken;
 
     useEffect(() => {
         setcartCount(innerCartData.numOfCartItems);
@@ -29,7 +32,8 @@ export default function InnerCart({ cartData }: InnerCartProps) {
         setIsRemovingProduct(true);
         try {
             // Actually call the API to remove from server
-            const updatedCart = await apiServices.removeProductFromCart(productId);
+            if (!accessToken) throw new Error("You must be signed in");
+            const updatedCart = await apiServices.removeProductFromCart(productId, accessToken);
             
             toast.success("Product Removed Successfully", {
                 position: "bottom-right",
@@ -47,8 +51,9 @@ export default function InnerCart({ cartData }: InnerCartProps) {
     async function handleClearCart() {
         setisClearingcart(true);
         try {
-            await apiServices.clearCart();
-            const newCartData = await apiServices.getUserCart();
+            if (!accessToken) throw new Error("You must be signed in");
+            await apiServices.clearCart(accessToken);
+            const newCartData = await apiServices.getUserCart(accessToken);
             setInnerCartData(newCartData);
             toast.success("Cart Cleared successfully", { position: "bottom-right" });
         } catch (error) {
@@ -60,8 +65,9 @@ export default function InnerCart({ cartData }: InnerCartProps) {
 
     async function handleUpdateQuantity(productId: string, count: number) {
         try {
-            await apiServices.updateProductQuantity(productId, count);
-            const newCartData = await apiServices.getUserCart();
+            if (!accessToken) throw new Error("You must be signed in");
+            await apiServices.updateProductQuantity(productId, count, accessToken);
+            const newCartData = await apiServices.getUserCart(accessToken);
             setInnerCartData(newCartData);
         } catch (error) {
             toast.error("Failed to update quantity", { position: "bottom-right" });

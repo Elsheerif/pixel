@@ -18,11 +18,11 @@ export default function Home() {
             Discover the latest technology, fashion, and lifestyle products. Quality guaranteed with fast shipping and excellent customer service.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
-            <Button size="lg" className="text-base sm:text-lg px-6 sm:px-8 bg-orange-500 hover:bg-orange-600">
-              <Link href={"/products"}>Shop Now</Link>
+            <Button size="lg" className="text-base sm:text-lg px-6 sm:px-8 bg-orange-500 hover:bg-orange-600" asChild>
+              <Link href="/products">Shop Now</Link>
             </Button>
-            <Button variant="outline" size="lg" className="text-base sm:text-lg px-6 sm:px-8">
-              <Link href={"/categories"}>Browse Categories</Link>
+            <Button variant="outline" size="lg" className="text-base sm:text-lg px-6 sm:px-8" asChild>
+              <Link href="/categories">Browse Categories</Link>
             </Button>
           </div>
         </div>

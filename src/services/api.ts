@@ -19,50 +19,50 @@ class ApiServices {
         ).then(res => res.json());
     }
 
-    getHeaders() {
+    getHeaders(accessToken: string) {
         return {
             'Content-Type': 'application/json',
-            token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZDZiYmFkOWM5Y2Y2MDljNTcwMTY5NCIsIm5hbWUiOiJBaG1lZCBBYmQgQWwtTXV0aSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzU4OTAzMjQwLCJleHAiOjE3NjY2NzkyNDB9.bDHhxxxa_HBR0mjUVMbOKZyOI51VH5aQRI5Eg-lOftg"
+            token: accessToken
         }
     }
 
-    async addProductToCart(productId: string): Promise<AddToCartResponse> {
+    async addProductToCart(productId: string, accessToken: string): Promise<AddToCartResponse> {
         const response = await fetch(this.baseUrl + "api/v1/cart", {
             method: 'POST',
             body: JSON.stringify({ productId }),
-            headers: this.getHeaders()
+            headers: this.getHeaders(accessToken)
         });
         return response.json();
     }
 
-    async getUserCart(): Promise<GetUserCartResponse> {
+    async getUserCart(accessToken: string): Promise<GetUserCartResponse> {
         const response = await fetch(this.baseUrl + "api/v1/cart", {
-            headers: this.getHeaders()
+            headers: this.getHeaders(accessToken)
         });
         return response.json();
     }
 
-    async removeProductFromCart(productId: string): Promise<GetUserCartResponse> {
+    async removeProductFromCart(productId: string, accessToken: string): Promise<GetUserCartResponse> {
         const response = await fetch(this.baseUrl + "api/v1/cart/" + productId, {
             method: 'DELETE',
-            headers: this.getHeaders()
+            headers: this.getHeaders(accessToken)
         });
         return response.json();
     }
 
-    async clearCart(): Promise<GetUserCartResponse> {
+    async clearCart(accessToken: string): Promise<GetUserCartResponse> {
         const response = await fetch(this.baseUrl + "api/v1/cart", {
             method: 'DELETE',
-            headers: this.getHeaders()
+            headers: this.getHeaders(accessToken)
         });
         return response.json();
     }
 
-    async updateProductQuantity(productId: string, count: number): Promise<GetUserCartResponse> {
+    async updateProductQuantity(productId: string, count: number, accessToken: string): Promise<GetUserCartResponse> {
         const response = await fetch(this.baseUrl + "api/v1/cart/" + productId, {
             method: 'PUT',
             body: JSON.stringify({ count }),
-            headers: this.getHeaders()
+            headers: this.getHeaders(accessToken)
         });
         
         if (!response.ok) {
@@ -73,14 +73,10 @@ class ApiServices {
     }
 
     async signIn(email: string, password: string) {
-        const formData = new URLSearchParams();
-        formData.append('email', email);
-        formData.append('password', password);
-
         const response = await fetch(this.baseUrl + 'api/v1/auth/signin', {
-            body: formData,
+            body: JSON.stringify({ email, password }),
             headers: {
-                'Content-Type': 'application/x-www-form-urlencoded'
+                'Content-Type': 'application/json'
             },
             method: "POST"
         });
@@ -109,13 +105,17 @@ class ApiServices {
         }
     }
 
-    async signUp(name: string, email: string, password: string) {
-        const response = await fetch(this.baseUrl + '/api/v1/auth/signup', {
+    async signUp(name: string, email: string, password: string, rePassword: string, phone: string) {
+        const response = await fetch(this.baseUrl + 'api/v1/auth/signup', {
             method: 'POST',
-            headers: this.getHeaders(),
-            body: JSON.stringify({ name, email, password }),
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, password, rePassword, phone }),
         })
-        return response.json();
+        const data = await response.json();
+        if (!response.ok || data.message !== 'success') {
+            throw new Error(data.errors?.msg || data.message || 'Sign up failed');
+        }
+        return data;
     }
 }
 

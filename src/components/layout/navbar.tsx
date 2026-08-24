@@ -93,13 +93,14 @@ export function Navbar() {
                     Hi, {data.user.name || 'User'}
                   </p>
                 </div>
-                <Link href="/cart">
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="relative h-8 w-8"
-                    aria-label={`Shopping cart with ${cartCount} items`}
-                  >
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="relative h-8 w-8"
+                  aria-label={`Shopping cart with ${cartCount} items`}
+                  asChild
+                >
+                  <Link href="/cart">
                     <ShoppingCart className="h-4 w-4 sm:h-5 sm:w-5" />
                     <span className="absolute bg-orange-500 top-0 -right-0.5 w-5 h-5 sm:w-4 sm:h-4 rounded-full text-xs text-white flex items-center justify-center">
                       {isLoaded ? (cartCount >= 99 ? '99+' : cartCount) : (
@@ -107,8 +108,8 @@ export function Navbar() {
                       )}
                     </span>
                     <span className="sr-only">Shopping cart</span>
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
                 <Button
                   variant="ghost"
                   size="icon"
@@ -122,13 +123,14 @@ export function Navbar() {
               </>
             ) : !isAuthPage ? (
               <>
-                <Link href="/cart">
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="relative h-8 w-8"
-                    aria-label={`Shopping cart with ${cartCount} items`}
-                  >
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="relative h-8 w-8"
+                  aria-label={`Shopping cart with ${cartCount} items`}
+                  asChild
+                >
+                  <Link href="/cart">
                     <ShoppingCart className="h-4 w-4 sm:h-5 sm:w-5" />
                     <span className="absolute bg-orange-500 top-0 -right-0.5 w-5 h-5 sm:w-4 sm:h-4 rounded-full text-xs text-white flex items-center justify-center">
                       {isLoaded ? (cartCount >= 99 ? '99+' : cartCount) : (
@@ -136,19 +138,20 @@ export function Navbar() {
                       )}
                     </span>
                     <span className="sr-only">Shopping cart</span>
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
 
 
 
-                <Link href="/auth/signin">
-                  <Button
-                    variant="ghost"
-                    className="bg-orange-200 hover:bg-orange-100 text-xs sm:text-sm px-2 sm:px-3"
-                  >
+                <Button
+                  variant="ghost"
+                  className="bg-orange-200 hover:bg-orange-100 text-xs sm:text-sm px-2 sm:px-3"
+                  asChild
+                >
+                  <Link href="/auth/signin">
                     Sign In
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </>
 
             ) : null}

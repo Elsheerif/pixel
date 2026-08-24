@@ -2,7 +2,7 @@ import { apiServices } from "../../../../services/api";
 import NextAuth from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 
-const handler = NextAuth({
+export const authOptions = {
     providers: [
         CredentialsProvider({
             name: "Credentials",
@@ -49,10 +49,12 @@ const handler = NextAuth({
                 token.id = user.id;
                 token.name = user.name;
                 token.email = user.email;
+                token.accessToken = user.accessToken;
             }
             return token;
         },
         async session({ session, token }) {
+            session.accessToken = token.accessToken as string;
             if (session.user) {
                 session.user.id = token.id as string;
                 session.user.name = token.name as string;
@@ -61,6 +63,8 @@ const handler = NextAuth({
             return session;
         },
     },
-});
+};
+
+const handler = NextAuth(authOptions);
 
 export { handler as GET, handler as POST };

@@ -9,24 +9,28 @@ export default function SignInPage() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setError('');
-        const result = await signIn('credentials', {
-            email,
-            password,
-            redirect: false,
-        });
-        if (result?.error) {
-            setError('Invalid credentials');
-            console.log(setError);
-
-        } else {
-
+        setIsSubmitting(true);
+        try {
+            const result = await signIn('credentials', {
+                email,
+                password,
+                redirect: false,
+            });
+            if (!result || result.error) {
+                setError('Invalid email or password');
+                return;
+            }
             window.location.href = '/';
-
+        } catch {
+            setError('Unable to sign in. Please try again.');
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
@@ -62,12 +66,12 @@ export default function SignInPage() {
                     </div>
                     <button
                         type="submit"
+                        disabled={isSubmitting}
                         className="w-full bg-orange-500 text-white py-2 px-4 rounded-md
                                 hover:bg-orange-600 focus:outline-none focus:ring-2
                                 focus:ring-offset-2 focus:ring-orange-500 text-sm"
-                        onClick={handleSubmit}
                     >
-                        Sign In
+                        {isSubmitting ? 'Signing in...' : 'Sign In'}
                     </button>
 
                     <p className="mt-4 text-sm text-gray-600 text-center">
