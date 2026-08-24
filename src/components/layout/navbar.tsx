@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils';
 import React, { useState, useContext } from 'react';
 import { cartContext } from '@/contexts/cartContext';
 import { signOut, useSession } from 'next-auth/react';
+import Image from 'next/image';
 
 export function Navbar() {
   const pathname = usePathname();
@@ -40,7 +41,7 @@ export function Navbar() {
         <div className="flex h-16 items-center justify-between">
           {/* Left: Logo */}
           <Link href="/" className="flex items-center ml-2 sm:ml-3 space-x-1">
-            <img src="/logo.png" alt="Pixel" className="h-9 w-9 sm:h-10 sm:w-10" />
+            <Image src="/logo.png" alt="Pixel" width={40} height={40} className="h-9 w-9 sm:h-10 sm:w-10" />
             <span className="font-bold text-lg sm:text-xl md:text-2xl">Pixel</span>
           </Link>
 

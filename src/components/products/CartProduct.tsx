@@ -28,7 +28,9 @@ export default function CartProduct({ item, handleRemove, handleUpdateQuantity }
             clearTimeout(timeOutid);
             
             const id = setTimeout(() => {
-                handleUpdateQuantity && handleUpdateQuantity(item.product._id, count);
+                if (handleUpdateQuantity) {
+                    handleUpdateQuantity(item.product._id, count);
+                }
             }, 250);
             settimeOutid(id);
         }

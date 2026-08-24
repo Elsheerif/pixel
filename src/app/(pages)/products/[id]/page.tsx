@@ -30,22 +30,17 @@ export default function ProductDetailPage() {
 
   const { id = "" } = useParams();
 
-  async function fetchProductDetails() {
-    setLoading(true);
-    if (!(id instanceof Array)) {
-      const data: SingleProductResponse = await apiServices.getProductDetails(id);
-      setProduct(data.data);
-    }
-    else {
-      const data: SingleProductResponse = await apiServices.getProductDetails(id[0]);
-      setProduct(data.data);
-    }
-    setLoading(false);
-  }
-
   useEffect(() => {
-  fetchProductDetails();
-}, [id]);
+    async function loadProductDetails() {
+      setLoading(true);
+      const productId = id instanceof Array ? id[0] : id;
+      const data: SingleProductResponse = await apiServices.getProductDetails(productId);
+      setProduct(data.data);
+      setLoading(false);
+    }
+
+    loadProductDetails();
+  }, [id]);
 
   async function handleAddToCart() {
     if (!session?.accessToken) {

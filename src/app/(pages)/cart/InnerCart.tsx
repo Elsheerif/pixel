@@ -41,7 +41,7 @@ export default function InnerCart({ cartData }: InnerCartProps) {
             
             // Update state with the response from server
             setInnerCartData(updatedCart);
-        } catch (error) {
+        } catch {
             toast.error("Failed to remove product", { position: "bottom-right" });
         } finally {
             setIsRemovingProduct(false);
@@ -56,7 +56,7 @@ export default function InnerCart({ cartData }: InnerCartProps) {
             const newCartData = await apiServices.getUserCart(accessToken);
             setInnerCartData(newCartData);
             toast.success("Cart Cleared successfully", { position: "bottom-right" });
-        } catch (error) {
+        } catch {
             toast.error("Failed to clear cart", { position: "bottom-right" });
         } finally {
             setisClearingcart(false);
@@ -69,7 +69,7 @@ export default function InnerCart({ cartData }: InnerCartProps) {
             await apiServices.updateProductQuantity(productId, count, accessToken);
             const newCartData = await apiServices.getUserCart(accessToken);
             setInnerCartData(newCartData);
-        } catch (error) {
+        } catch {
             toast.error("Failed to update quantity", { position: "bottom-right" });
         }
     }
