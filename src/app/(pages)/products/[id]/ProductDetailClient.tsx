@@ -14,7 +14,7 @@ import { formatPrice } from "@/helpers/currency";
 import { apiServices } from "@/services/api";
 import toast from 'react-hot-toast'
 import { cartContext } from "@/contexts/cartContext";
-import { useSession } from "next-auth/react";
+import { useAuth } from "@/contexts/authContext";
 
 
 
@@ -26,7 +26,7 @@ export default function ProductDetailPage() {
   const [selectedImage, setSelectedImage] = useState(-1);
   const [isAdding, setIsAdding] = useState(false);
   const { setcartCount } = useContext(cartContext);
-  const { data: session } = useSession();
+  const { accessToken } = useAuth();
 
   const { id = "" } = useParams();
 
@@ -43,13 +43,13 @@ export default function ProductDetailPage() {
   }, [id]);
 
   async function handleAddToCart() {
-    if (!session?.accessToken) {
+    if (!accessToken) {
       toast.error("Please sign in to add products to your cart");
       return;
     }
     setIsAdding(true);
     try {
-      const data = await apiServices.addProductToCart(product!._id, session.accessToken);
+      const data = await apiServices.addProductToCart(product!._id, accessToken);
       if (data && data.numOfCartItems !== undefined) {
         setcartCount(data.numOfCartItems);
       }

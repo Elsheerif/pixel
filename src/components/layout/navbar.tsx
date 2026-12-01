@@ -13,14 +13,14 @@ import {
 import { cn } from '@/lib/utils';
 import React, { useState, useContext } from 'react';
 import { cartContext } from '@/contexts/cartContext';
-import { signOut, useSession } from 'next-auth/react';
+import { useAuth } from '@/contexts/authContext';
 import Image from 'next/image';
 
 export function Navbar() {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { cartCount = 0, isLoaded } = useContext(cartContext);
-  const { data, status } = useSession();
+  const { accessToken, user, isLoaded: isAuthLoaded, signOut } = useAuth();
 
   const navItems = [
     { href: '/products', label: 'Products' },
@@ -32,7 +32,8 @@ export function Navbar() {
   const isAuthPage = pathname === '/auth/signin' || pathname === '/auth/signup';
 
   const handleSignOut = async () => {
-    await signOut({ callbackUrl: '/' });
+    signOut();
+    window.location.href = '/';
   };
 
   return (
@@ -76,7 +77,7 @@ export function Navbar() {
 
           {/* Right: Action Buttons */}
           <div className="flex items-center space-x-1 sm:space-x-2 mr-1 sm:mr-2">
-            {status === 'loading' ? (
+            {!isAuthLoaded ? (
               <Button
                 variant="ghost"
                 size="icon"
@@ -87,11 +88,11 @@ export function Navbar() {
                 <Loader className="h-4 w-4 sm:h-5 sm:w-5 animate-spin" />
                 <span className="sr-only">Loading</span>
               </Button>
-            ) : status === 'authenticated' && data?.user ? (
+            ) : accessToken ? (
               <>
                 <div className="flex items-center space-x-1 sm:space-x-2">
                   <p className="text-xs sm:text-sm truncate max-w-[80px] sm:max-w-[120px]">
-                    Hi, {data.user.name || 'User'}
+                    Hi, {user.name || 'User'}
                   </p>
                 </div>
                 <Button

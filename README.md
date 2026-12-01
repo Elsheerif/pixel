@@ -15,7 +15,7 @@ Pixel is a responsive online storefront built with Next.js. Browse products, cat
 - [Next.js 15](https://nextjs.org/) with the App Router
 - [React 19](https://react.dev/) and [TypeScript](https://www.typescriptlang.org/)
 - [Tailwind CSS 4](https://tailwindcss.com/)
-- [NextAuth.js](https://next-auth.js.org/) for credential-based authentication
+- Client-side credential authentication with a session-scoped browser token
 - [Lucide](https://lucide.dev/) icons and Radix UI primitives
 - [Route Academy e-commerce API](https://ecommerce.routemisr.com/) for product, account, and cart data
 
@@ -31,16 +31,6 @@ Pixel is a responsive online storefront built with Next.js. Browse products, cat
 ```bash
 npm install
 ```
-
-### Configure environment variables
-
-Create a `.env.local` file in the project root and set a secret for NextAuth:
-
-```env
-NEXTAUTH_SECRET=replace-with-a-long-random-secret
-```
-
-For production deployments, also set `NEXTAUTH_URL` to the public URL of your app. Keep secrets out of source control.
 
 ### Run the development server
 
@@ -89,4 +79,4 @@ src/
 
 ## Deployment
 
-Deploy Pixel to a host that supports Next.js server features, such as Vercel. Configure `NEXTAUTH_SECRET` and `NEXTAUTH_URL` in the host's environment settings before deploying. The app uses server-side authentication and cart routes, which require a server-capable deployment.
+The app is configured for static export and can be deployed to GitHub Pages. Authentication and cart requests run in the browser and use the Route Academy API. The sign-in token is kept in `sessionStorage` for the current browser tab.

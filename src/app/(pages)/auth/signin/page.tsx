@@ -1,11 +1,12 @@
 'use client';
 
 import React, { useState } from 'react';
-import { signIn } from 'next-auth/react';
+import { useAuth } from '@/contexts/authContext';
 import Link from 'next/link';
 
 
 export default function SignInPage() {
+    const { signIn } = useAuth();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
@@ -17,18 +18,10 @@ export default function SignInPage() {
         setError('');
         setIsSubmitting(true);
         try {
-            const result = await signIn('credentials', {
-                email,
-                password,
-                redirect: false,
-            });
-            if (!result || result.error) {
-                setError('Invalid email or password');
-                return;
-            }
+            await signIn(email, password);
             window.location.href = '/';
-        } catch {
-            setError('Unable to sign in. Please try again.');
+        } catch (error) {
+            setError(error instanceof Error ? error.message : 'Unable to sign in. Please try again.');
         } finally {
             setIsSubmitting(false);
         }

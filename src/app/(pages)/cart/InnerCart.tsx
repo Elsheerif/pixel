@@ -6,11 +6,11 @@ import { cartContext } from '@/contexts/cartContext';
 import { formatPrice } from '@/helpers/currency';
 import { GetUserCartResponse } from '@/interfaces/cart';
 import { apiServices } from '@/services/api';
+import { useAuth } from '@/contexts/authContext';
 import { Loader2, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import React, { useContext, useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
-import { useSession } from 'next-auth/react';
 
 interface InnerCartProps {
     cartData: GetUserCartResponse;
@@ -20,8 +20,7 @@ export default function InnerCart({ cartData }: InnerCartProps) {
     const [innerCartData, setInnerCartData] = useState<GetUserCartResponse>(cartData);
     const [isClearingcart, setisClearingcart] = useState(false);
     const { setcartCount } = useContext(cartContext);
-    const { data: session } = useSession();
-    const accessToken = session?.accessToken;
+    const { accessToken } = useAuth();
 
     useEffect(() => {
         setcartCount(innerCartData.numOfCartItems);
