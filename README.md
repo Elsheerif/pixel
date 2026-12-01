@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pixel
 
-## Getting Started
+Pixel is a responsive online storefront built with Next.js. Browse products, categories, and brands, create an account, and manage a shopping cart connected to the Route Academy e-commerce API.
 
-First, run the development server:
+## Features
+
+- Browse product, category, and brand listings with grid and list views
+- View individual product details
+- Create an account and sign in with email and password
+- Add products to a personal cart, update quantities, and remove items
+- Responsive pages with loading and error states
+
+## Tech stack
+
+- [Next.js 15](https://nextjs.org/) with the App Router
+- [React 19](https://react.dev/) and [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS 4](https://tailwindcss.com/)
+- [NextAuth.js](https://next-auth.js.org/) for credential-based authentication
+- [Lucide](https://lucide.dev/) icons and Radix UI primitives
+- [Route Academy e-commerce API](https://ecommerce.routemisr.com/) for product, account, and cart data
+
+## Getting started
+
+### Prerequisites
+
+- Node.js 20 or later
+- npm
+
+### Install dependencies
+
+```bash
+npm install
+```
+
+### Configure environment variables
+
+Create a `.env.local` file in the project root and set a secret for NextAuth:
+
+```env
+NEXTAUTH_SECRET=replace-with-a-long-random-secret
+```
+
+For production deployments, also set `NEXTAUTH_URL` to the public URL of your app. Keep secrets out of source control.
+
+### Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Create a production build |
+| `npm run start` | Serve the production build locally |
+| `npm run lint` | Run ESLint |
 
-## Learn More
+## Application routes
 
-To learn more about Next.js, take a look at the following resources:
+| Route | Description |
+| --- | --- |
+| `/` | Storefront home page |
+| `/products` | Product catalog |
+| `/products/[id]` | Product details |
+| `/categories` | Category catalog |
+| `/brands` | Brand catalog |
+| `/cart` | Signed-in user's cart |
+| `/auth/signin` | Sign-in form |
+| `/auth/signup` | Account registration form |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The cart requires a signed-in session. Product, category, brand, account, and cart data are provided by the external Route Academy API, so those features depend on that service being available.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project structure
 
-## Deploy on Vercel
+```text
+src/
+|-- app/          # App Router pages and API routes
+|-- components/   # Layout, product, category, brand, and UI components
+|-- contexts/     # Shared client state, including the cart
+|-- helpers/      # Formatting and display helpers
+|-- interfaces/   # Data interfaces
+|-- services/     # External API client
+`-- types/        # Shared TypeScript types
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deploy Pixel to a host that supports Next.js server features, such as Vercel. Configure `NEXTAUTH_SECRET` and `NEXTAUTH_URL` in the host's environment settings before deploying. The app uses server-side authentication and cart routes, which require a server-capable deployment.
