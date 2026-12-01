@@ -7,9 +7,9 @@ class ApiServices {
         this.baseUrl = 'https://ecommerce.routemisr.com/';
     }
 
-    async getAllProducts(): Promise<ProductsResponse> {
+    async getAllProducts(page?: number): Promise<ProductsResponse> {
         return await fetch(
-            this.baseUrl + "api/v1/products"
+            this.baseUrl + "api/v1/products" + (page ? `?page=${page}` : "")
         ).then((res) => res.json());
     }
 
